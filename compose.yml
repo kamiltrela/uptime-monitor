@@ -1,0 +1,66 @@
+# Runs on the VPS in /opt/apps/uptime-monitor. Secrets come from .env next to this file:
+#   POSTGRES_PASSWORD=...
+#   ALERT_WEBHOOK_URL=...   (optional)
+x-app: &app
+  image: ghcr.io/${GHCR_OWNER:-kamiltrela}/uptime-monitor:${IMAGE_TAG:-latest}
+  restart: unless-stopped
+  environment:
+    DATABASE_URL: postgres://uptime:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}@db:5432/uptime
+    ALERT_WEBHOOK_URL: ${ALERT_WEBHOOK_URL:-}
+  depends_on:
+    db:
+      condition: service_healthy
+
+services:
+  web:
+    <<: *app
+    container_name: status-web
+    networks: [web, internal]
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+  worker:
+    <<: *app
+    container_name: status-worker
+    command: ["node", "worker/index.mjs"]
+    healthcheck:
+      test: ["CMD", "node", "worker/healthcheck.mjs"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+    networks: [web, internal] # web: so it can reach the other apps by their public URLs
+    deploy:
+      resources:
+        limits:
+          memory: 192m
+
+  db:
+    image: postgres:16-alpine
+    container_name: status-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: uptime
+      POSTGRES_DB: uptime
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U uptime -d uptime"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks: [internal]
+    deploy:
+      resources:
+        limits:
+          memory: 256m
+
+volumes:
+  pgdata:
+
+networks:
+  web:
+    external: true
+  internal:
