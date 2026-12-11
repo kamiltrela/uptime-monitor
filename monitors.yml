@@ -1,20 +1,23 @@
 # Monitors are configured as code. The worker syncs this file into the
 # database on startup: new entries are added, changed ones updated, and
 # removed ones disabled (their history is kept).
+#
+# Add each app here once it is deployed, so the page never shows
+# services that don't exist yet as "down".
 monitors:
   - slug: portfolio
     name: Portfolio
     url: https://kamiltrela.com/api/health
-  - slug: helpdesk
-    name: Helpdesk
-    url: https://helpdesk.kamiltrela.com/api/health
-  - slug: logs
-    name: Log explorer
-    url: https://logs.kamiltrela.com/api/health
-  - slug: grafana
-    name: Grafana
-    url: https://grafana.kamiltrela.com/api/health
   - slug: github
     name: GitHub (external dependency)
     url: https://www.githubstatus.com/api/v2/status.json
     interval_seconds: 300
+  # - slug: helpdesk
+  #   name: Helpdesk
+  #   url: https://helpdesk.kamiltrela.com/api/health
+  # - slug: logs
+  #   name: Log explorer
+  #   url: https://logs.kamiltrela.com/api/health
+  # - slug: grafana
+  #   name: Grafana
+  #   url: https://grafana.kamiltrela.com/api/health
