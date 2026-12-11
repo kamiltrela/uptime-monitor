@@ -1,5 +1,7 @@
 # Uptime monitor & status page
 
+[![Deploy](https://github.com/kamiltrela/uptime-monitor/actions/workflows/deploy.yml/badge.svg)](https://github.com/kamiltrela/uptime-monitor/actions/workflows/deploy.yml)
+
 Live at **[status.kamiltrela.com](https://status.kamiltrela.com)**.
 
 A self-hosted uptime monitor for every service on kamiltrela.com. A worker checks each endpoint on a schedule and records response times. When a service fails several checks in a row, the worker opens an incident and sends an alert, then resolves the incident automatically on recovery. A public status page shows current state, 90-day uptime and incident history.
@@ -55,3 +57,12 @@ ALERT_WEBHOOK_URL=<optional webhook>
 ```
 
 Then set the repo secrets and variables listed at the top of `.github/workflows/deploy.yml`.
+
+## Part of kamiltrela.com
+
+Every project runs on one self-managed VPS. The others:
+
+- **Portfolio**: [kamiltrela.com](https://kamiltrela.com) · [source](https://github.com/kamiltrela/portfolio)
+- **Helpdesk**: [helpdesk.kamiltrela.com](https://helpdesk.kamiltrela.com) · [source](https://github.com/kamiltrela/helpdesk)
+- **Log explorer**: [logs.kamiltrela.com](https://logs.kamiltrela.com) · [source](https://github.com/kamiltrela/log-explorer)
+- **Infrastructure and Grafana**: [grafana.kamiltrela.com](https://grafana.kamiltrela.com) · [source](https://github.com/kamiltrela/vps-infrastructure)
