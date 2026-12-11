@@ -15,9 +15,9 @@ monitors:
   - slug: helpdesk
     name: Helpdesk
     url: https://helpdesk.kamiltrela.com/api/health
-  # - slug: logs
-  #   name: Log explorer
-  #   url: https://logs.kamiltrela.com/api/health
+  - slug: logs
+    name: Log explorer
+    url: https://logs.kamiltrela.com/api/health
   # - slug: grafana
   #   name: Grafana
   #   url: https://grafana.kamiltrela.com/api/health
