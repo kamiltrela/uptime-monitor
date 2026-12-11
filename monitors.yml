@@ -18,6 +18,6 @@ monitors:
   - slug: logs
     name: Log explorer
     url: https://logs.kamiltrela.com/api/health
-  # - slug: grafana
-  #   name: Grafana
-  #   url: https://grafana.kamiltrela.com/api/health
+  - slug: grafana
+    name: Grafana
+    url: https://grafana.kamiltrela.com/api/health
